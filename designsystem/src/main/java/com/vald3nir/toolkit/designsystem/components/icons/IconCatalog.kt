@@ -13,6 +13,7 @@ import androidx.compose.material.icons.filled.Addchart
 import androidx.compose.material.icons.filled.Backpack
 import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Bolt
+import androidx.compose.material.icons.filled.CalendarMonth
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.ChevronLeft
 import androidx.compose.material.icons.filled.ChevronRight
@@ -21,6 +22,7 @@ import androidx.compose.material.icons.filled.ContentCopy
 import androidx.compose.material.icons.filled.DarkMode
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.DeviceThermostat
 import androidx.compose.material.icons.filled.DirectionsCar
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.Email
@@ -42,6 +44,7 @@ import androidx.compose.material.icons.filled.PedalBike
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.filled.Pin
+import androidx.compose.material.icons.filled.Power
 import androidx.compose.material.icons.filled.QrCodeScanner
 import androidx.compose.material.icons.filled.Remove
 import androidx.compose.material.icons.filled.RemoveCircleOutline
@@ -98,6 +101,7 @@ object ToolkitIconCatalog {
     val BookmarkBorder = Icons.Rounded.BookmarkBorder
     val Bookmarks = Icons.Rounded.Bookmarks
     val BookmarksBorder = Icons.Outlined.Bookmarks
+    val Calendar = Icons.Default.CalendarMonth
     val Check = Icons.Default.Check
     val ChevronDown = Icons.Default.KeyboardArrowDown
     val ChevronLeft = Icons.Default.ChevronLeft
@@ -109,6 +113,7 @@ object ToolkitIconCatalog {
     val DarkMode = Icons.Default.DarkMode
     val DateRange = Icons.Default.DateRange
     val Delete = Icons.Default.Delete
+    val DeviceThermostat = Icons.Default.DeviceThermostat
     val DirectionsCar = Icons.Default.DirectionsCar
     val Downloading = Icons.Outlined.Downloading
     val Edit = Icons.Default.Edit
@@ -131,10 +136,9 @@ object ToolkitIconCatalog {
     val Password = Icons.Default.Password
     val PedalBike = Icons.Default.PedalBike
     val Person = Icons.Default.Person
-    val Pin = Icons.Default.Pin
     val PhoneAndroid = Icons.Default.PhoneAndroid
-    val WaterDrop = Icons.Default.WaterDrop
-    val Thermometer = Icons.Default.ThermostatAuto
+    val Pin = Icons.Default.Pin
+    val Power = Icons.Default.Power
     val QrCodeScanner = Icons.Default.QrCodeScanner
     val Remove = Icons.Default.Remove
     val RemoveCircleOutline = Icons.Default.RemoveCircleOutline
@@ -150,12 +154,14 @@ object ToolkitIconCatalog {
     val SolarPower = Icons.Default.SolarPower
     val Star = Icons.Default.Star
     val Tag = Icons.Outlined.Tag
+    val Thermometer = Icons.Default.ThermostatAuto
     val Upcoming = Icons.Rounded.Upcoming
     val UpcomingBorder = Icons.Outlined.Upcoming
     val ViewDay = Icons.Rounded.ViewDay
     val Visibility = Icons.Default.Visibility
     val VisibilityOff = Icons.Default.VisibilityOff
     val Warning = Icons.Outlined.Warning
+    val WaterDrop = Icons.Default.WaterDrop
     val Wifi = Icons.Outlined.Wifi
     val WifiDevice = wifi_device
     val WifiOff = Icons.Outlined.WifiOff
