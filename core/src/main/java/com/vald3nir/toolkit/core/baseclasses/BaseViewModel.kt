@@ -49,13 +49,17 @@ abstract class BaseViewModel(private val parameters: BaseViewModelParameters) : 
         parameters.navigationDelegate.navigateBack()
     }
 
-    private val _uiState = MutableStateFlow<BaseUiState>(BaseUiState.LoadingState(false))
+    private val _uiState = MutableStateFlow<BaseUiState>(BaseUiState.LoadingState)
     val uiState: StateFlow<BaseUiState> = _uiState.asStateFlow()
 
     fun notifyState(state: BaseUiState) {
         _uiState.value = state
     }
 
+    @Deprecated(
+        message = "Use safeLaunch or runTaskUiState instead",
+        replaceWith = ReplaceWith("safeLaunch(action, onSuccessEvent, onFailureEvent)")
+    )
     fun <T> ViewModel.safeLaunch(
         action: suspend () -> T,
         onSuccessEvent: (T) -> Unit = {},
@@ -73,6 +77,10 @@ abstract class BaseViewModel(private val parameters: BaseViewModelParameters) : 
         }
     }
 
+    @Deprecated(
+        message = "Use safeLaunch or runTaskUiState instead",
+        replaceWith = ReplaceWith("safeLaunch(action, onSuccessEvent, onFailureEvent)")
+    )
     fun <T> ViewModel.safeLaunch(action: suspend () -> T): Job {
         return viewModelScope.launch {
             runCatching {
@@ -83,17 +91,36 @@ abstract class BaseViewModel(private val parameters: BaseViewModelParameters) : 
         }
     }
 
-    fun <T> ViewModel.runTaskUiState(action: suspend () -> T, onSuccessEvent: (T) -> Unit = {}): Job {
+    fun <T> ViewModel.runTaskUiState(
+        action: suspend () -> T,
+        onSuccessEvent: (T) -> Unit = {}
+    ): Job {
         return viewModelScope.launch {
             runCatching {
-                notifyState(BaseUiState.LoadingState(show = true))
+                notifyState(BaseUiState.LoadingState)
                 action()
             }.onSuccess { response ->
-                notifyState(BaseUiState.LoadingState(show = false))
+                notifyState(BaseUiState.LoadingState)
                 onSuccessEvent(response)
             }.onFailure { error ->
-                notifyState(BaseUiState.LoadingState(show = false))
+                notifyState(BaseUiState.LoadingState)
                 error.treatMessage { notifyUiMessage(it) }
+            }
+        }
+    }
+
+    fun <T> ViewModel.runTaskUiState(action: suspend () -> T): Job {
+        return viewModelScope.launch {
+            runCatching {
+                notifyState(BaseUiState.LoadingState)
+                action()
+            }.onSuccess { response ->
+                notifyState(BaseUiState.ShowState(response))
+            }.onFailure { error ->
+                error.treatMessage {
+                    notifyUiMessage(it)
+                    notifyState(BaseUiState.ErrorState(it))
+                }
             }
         }
     }
