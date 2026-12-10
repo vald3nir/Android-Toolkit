@@ -83,7 +83,10 @@ abstract class BaseViewModel(private val parameters: BaseViewModelParameters) : 
         }
     }
 
-    fun <T> ViewModel.runTaskUiState(action: suspend () -> T, onSuccessEvent: (T) -> Unit = {}): Job {
+    fun <T> ViewModel.runTaskUiState(
+        action: suspend () -> T,
+        onSuccessEvent: (T) -> Unit = {}
+    ): Job {
         return viewModelScope.launch {
             runCatching {
                 notifyState(BaseUiState.LoadingState(show = true))
@@ -94,6 +97,22 @@ abstract class BaseViewModel(private val parameters: BaseViewModelParameters) : 
             }.onFailure { error ->
                 notifyState(BaseUiState.LoadingState(show = false))
                 error.treatMessage { notifyUiMessage(it) }
+            }
+        }
+    }
+
+    fun <T> ViewModel.runTaskUiState(action: suspend () -> T): Job {
+        return viewModelScope.launch {
+            runCatching {
+                notifyState(BaseUiState.LoadingState())
+                action()
+            }.onSuccess { response ->
+                notifyState(BaseUiState.ShowState(response))
+            }.onFailure { error ->
+                error.treatMessage {
+                    notifyUiMessage(it)
+                    notifyState(BaseUiState.ErrorState(it))
+                }
             }
         }
     }
