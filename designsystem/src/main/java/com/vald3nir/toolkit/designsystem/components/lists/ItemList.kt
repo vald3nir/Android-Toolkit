@@ -47,7 +47,8 @@ fun ToolkitItemList(
     modifier: Modifier = Modifier,
     item: ToolkitItemListUiModel,
     onClick: (id: String) -> Unit = {},
-    imageVector: ImageVector?
+    imageVector: ImageVector?,
+    showDivider: Boolean = true,
 ) {
     Row(
         modifier = modifier
@@ -75,7 +76,9 @@ fun ToolkitItemList(
             }
         }
     }
-    ToolkitDivider()
+    if (showDivider) {
+        ToolkitDivider()
+    }
 }
 
 @Composable

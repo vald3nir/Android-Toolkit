@@ -3,7 +3,6 @@ package com.vald3nir.toolkit.designsystem.components.selectors
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -21,7 +20,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.vald3nir.toolkit.designsystem.annotations.ThemePreviews
-import com.vald3nir.toolkit.designsystem.components.ToolkitSpacingMd
 import com.vald3nir.toolkit.designsystem.components.icons.ToolkitIcon
 import com.vald3nir.toolkit.designsystem.components.icons.ToolkitIconCatalog
 import com.vald3nir.toolkit.designsystem.extensions.ToolkitPreviewContainer
@@ -30,6 +28,7 @@ import com.vald3nir.toolkit.designsystem.extensions.ToolkitPreviewContainer
 @Composable
 fun ToolkitSelectionOptions(
     modifier: Modifier = Modifier,
+    label: String = "Selecione uma opção",
     options: List<String>,
     selectedOption: String?,
     onOptionSelected: (String) -> Unit
@@ -39,7 +38,7 @@ fun ToolkitSelectionOptions(
     ExposedDropdownMenuBox(
         expanded = expanded,
         onExpandedChange = { expanded = !expanded },
-        modifier = modifier.padding(ToolkitSpacingMd)
+        modifier = modifier
     ) {
         OutlinedTextField(
             modifier = Modifier
@@ -48,7 +47,7 @@ fun ToolkitSelectionOptions(
             readOnly = true,
             value = selectedText,
             onValueChange = {},
-            label = { Text("Selecione uma opção") },
+            label = { Text(label) },
             leadingIcon = { ToolkitIcon(imageVector = ToolkitIconCatalog.Tag) },
             trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
             colors = ExposedDropdownMenuDefaults.outlinedTextFieldColors()
@@ -73,9 +72,10 @@ fun ToolkitSelectionOptions(
 @ThemePreviews
 @Composable
 private fun Preview() {
-    ToolkitPreviewContainer(modifier = Modifier.size(500.dp, 150.dp)) {
+    ToolkitPreviewContainer(modifier = Modifier.size(350.dp, 100.dp)) {
         Box(
-            modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center
+            modifier = Modifier.fillMaxSize(),
+            contentAlignment = Alignment.Center
         ) {
             ToolkitSelectionOptions(
                 options = listOf("opção 1", "opção 2", "opção 3"),

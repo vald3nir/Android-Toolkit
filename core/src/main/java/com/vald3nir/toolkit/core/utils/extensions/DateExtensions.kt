@@ -102,3 +102,29 @@ fun String?.isValidBirthdate(maxYearsDifference: Long = 120): Boolean {
         diff <= maxYearsDifference
     }.getOrDefault(false)
 }
+
+/**
+ * Troca dia e ano de posição e converte o separador '/' para '-'.
+ * Ex.: "30/12/2026" -> "2026-12-30"
+ */
+fun String.encodeAppDate(): String {
+    val fields = this.trim().split('/')
+    if (fields.size != 3) return this
+    val day = fields[0]
+    val month = fields[1]
+    val year = fields[2]
+    return "$year-$month-$day"
+}
+
+/**
+ * Faz o inverso: troca ano e dia de posição e converte o separador '-' para '/'.
+ * Ex.: "2026-12-30" -> "30/12/2026"
+ */
+fun String.decodeAppDate(): String {
+    val fields = this.trim().split('-')
+    if (fields.size != 3) return this
+    val day = fields[2]
+    val month = fields[1]
+    val year = fields[0]
+    return "$day/$month/$year"
+}

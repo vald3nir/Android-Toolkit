@@ -30,6 +30,7 @@ import com.vald3nir.toolkit.designsystem.extensions.ToolkitPreviewContainer
 
 @Composable
 fun ToolkitInputText(
+    modifier: Modifier = Modifier,
     inputValue: String = "",
     errorValue: String? = null,
     placeholder: String = "",
@@ -44,11 +45,9 @@ fun ToolkitInputText(
     val keyboardController = LocalSoftwareKeyboardController.current
     val trailingIcon = if (inputValue.isNotEmpty()) ToolkitIconCatalog.Close else ToolkitIconCatalog.Edit
     OutlinedTextField(
+        modifier = modifier,
         value = inputValue,
         onValueChange = onValueChange,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(ToolkitSpacingMd),
         label = { Text(label) },
         placeholder = { Text(placeholder) },
         singleLine = singleLine,
@@ -76,6 +75,9 @@ private fun Preview() {
     ToolkitPreviewContainer(modifier = Modifier.size(300.dp, 200.dp)) {
         var value by remember { mutableStateOf("Texto pré-preenchido") }
         ToolkitInputText(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(ToolkitSpacingMd),
             leftIcon = ToolkitIconCatalog.Person,
             inputValue = value,
             label = "Exemplo de label",

@@ -12,6 +12,8 @@ fun String?.emailToCode(): String = this
     ?.replace(".", "_")
     .orEmpty()
 
+fun String.toUUID(): UUID? = runCatching { UUID.fromString(this) }.getOrNull()
+
 fun UUID.toSha256Hash(): String {
     val digest = MessageDigest.getInstance("SHA-256").digest(toString().toByteArray())
     return digest.joinToString("") { "%02x".format(it) }

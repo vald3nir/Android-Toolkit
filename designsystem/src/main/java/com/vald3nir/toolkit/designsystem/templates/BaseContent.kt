@@ -73,6 +73,10 @@ fun ToolkitScaffold(
     }
 }
 
+@Deprecated(
+    message = "Use ToolkitScaffold instead",
+    replaceWith = ReplaceWith("ToolkitScaffold")
+)
 @Composable
 fun ToolkitColumn(
     modifier: Modifier = Modifier,
@@ -97,6 +101,26 @@ fun ToolkitColumn(
             ),
         verticalArrangement = verticalArrangement,
         horizontalAlignment = horizontalAlignment,
+        content = content
+    )
+}
+
+@Composable
+fun ToolkitColumn(
+    modifier: Modifier = Modifier,
+    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+    padding: Dp = ToolkitSpacingMd,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    ToolkitColumn(
+        modifier = modifier,
+        verticalArrangement = verticalArrangement,
+        horizontalAlignment = horizontalAlignment,
+        paddingStart = padding,
+        paddingTop = padding,
+        paddingEnd = padding,
+        paddingBottom = padding,
         content = content
     )
 }

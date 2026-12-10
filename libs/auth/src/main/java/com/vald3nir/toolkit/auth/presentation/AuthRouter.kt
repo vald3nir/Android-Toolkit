@@ -16,12 +16,14 @@ fun NavGraphBuilder.setupAuthRoute(
     appPrivacyPolicyURL: String,
     appTermsUseLink: String,
     webGoogleClientID: String,
+    onSuccess: () -> Unit = {},
 ) {
     composable<FirebaseAuthRoute> {
         AuthScreen(
             appPrivacyPolicyURL = appPrivacyPolicyURL,
             appTermsUseLink = appTermsUseLink,
             webGoogleClientID = webGoogleClientID,
+            onSuccess = onSuccess
         )
     }
 }

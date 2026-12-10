@@ -38,6 +38,36 @@ fun ToolkitAlertDialog(
     )
 }
 
+@Composable
+fun ToolkitAlertDialog(
+    title: String,
+    text: @Composable (() -> Unit)?,
+    btnConfirmLabel: String,
+    btnCancelLabel: String,
+    flagEnableBtnConfirm: Boolean = true,
+    onConfirm: () -> Unit = {},
+    onCancel: () -> Unit = {},
+    onDismissRequest: () -> Unit = {}
+) {
+    AlertDialog(
+        onDismissRequest = onDismissRequest,
+        title = { ToolkitText(text = title, style = ToolkitTextStyle.TitleSmall) },
+        text = text,
+        dismissButton = {
+            TextButton(onClick = onCancel) {
+                ToolkitText(text = btnCancelLabel, style = ToolkitTextStyle.LabelMedium)
+            }
+        },
+        confirmButton = {
+            ToolkitBaseButton(
+                enabled = flagEnableBtnConfirm,
+                onClick = onConfirm,
+                text = btnConfirmLabel
+            )
+        },
+    )
+}
+
 @ThemePreviews
 @Composable
 private fun Preview() {

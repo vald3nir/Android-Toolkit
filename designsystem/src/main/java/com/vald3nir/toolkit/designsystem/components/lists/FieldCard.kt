@@ -22,7 +22,12 @@ import com.vald3nir.toolkit.designsystem.components.texts.ToolkitTextStyle
 import com.vald3nir.toolkit.designsystem.extensions.ToolkitPreviewContainer
 
 @Composable
-fun ToolkitFieldCard(modifier: Modifier = Modifier, label: String, value: String, onEdit: (() -> Unit)?, imageVector: ImageVector = ToolkitIconCatalog.Edit) {
+fun ToolkitFieldCard(
+    modifier: Modifier = Modifier,
+    label: String, value: String,
+    onEdit: (() -> Unit)? = null,
+    imageVector: ImageVector = ToolkitIconCatalog.Edit
+) {
     ToolkitCard(
         modifier = modifier,
         onClick = onEdit ?: {},

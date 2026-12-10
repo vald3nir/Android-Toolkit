@@ -1,5 +1,7 @@
 package com.vald3nir.toolkit.designsystem.components.inputs
 
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -13,11 +15,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.vald3nir.toolkit.designsystem.annotations.ThemePreviews
+import com.vald3nir.toolkit.designsystem.components.ToolkitSpacingMd
 import com.vald3nir.toolkit.designsystem.components.icons.ToolkitIconCatalog
 import com.vald3nir.toolkit.designsystem.extensions.ToolkitPreviewContainer
 
 @Composable
 fun ToolkitInputInteger(
+    modifier: Modifier = Modifier,
     inputValue: Int?,
     errorValue: String? = null,
     placeholder: String = "",
@@ -28,6 +32,7 @@ fun ToolkitInputInteger(
     onValueChange: (Int) -> Unit = {},
 ) {
     ToolkitInputText(
+        modifier = modifier,
         inputValue = inputValue?.toString() ?: "",
         label = label,
         placeholder = placeholder,
@@ -49,6 +54,9 @@ private fun Preview() {
     ToolkitPreviewContainer(modifier = Modifier.size(300.dp, 200.dp)) {
         var value by remember { mutableIntStateOf(100) }
         ToolkitInputInteger(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(ToolkitSpacingMd),
             inputValue = value,
             label = "Quantidade de itens",
             placeholder = "Ex: 1",

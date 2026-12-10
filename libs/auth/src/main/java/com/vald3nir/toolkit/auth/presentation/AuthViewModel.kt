@@ -13,26 +13,23 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AuthViewModel @Inject constructor(
-    private val repository: AuthenticatedUserRepository,
+    private val repository: AuthenticatedUserRepository, // todo vald3nir trocar por use case
     parameters: BaseViewModelParameters
 ) : BaseViewModel(parameters) {
 
-    fun signInWithGoogle(context: Context, webGoogleClientID: String) {
-        safeLaunch(
-            action = {
-                notifyState(BaseUiState.LoadingState(true))
-                val rawNonce = UUID.randomUUID()
-                val googleIdToken = GoogleAuthenticator.authenticate(context, webGoogleClientID, rawNonce)
-                val authenticatedUser = FirebaseAuthenticator.authenticate(googleIdToken)
-                repository.onAuthenticateWithGoogle(googleIdToken = googleIdToken, uuid = rawNonce)
-                repository.updateAuthenticatedUser(authenticatedUser)
-            },
-            onSuccessEvent = {
-                notifyState(BaseUiState.FinishState)
-            },
-            onFailureEvent = {
-                notifyState(BaseUiState.LoadingState(false))
-            }
-        )
+    init {
+        notifyState(BaseUiState.ShowState())
+    }
+
+    fun signInWithGoogle(context: Context, webGoogleClientID: String, onSuccess: () -> Unit = {}) {
+        runTaskUiState {
+            val rawNonce = UUID.randomUUID()
+            val googleIdToken = GoogleAuthenticator.authenticate(context, webGoogleClientID, rawNonce)
+            val authenticatedUser = FirebaseAuthenticator.authenticate(googleIdToken)
+            repository.onAuthenticateWithGoogle(googleIdToken = googleIdToken, uuid = rawNonce)
+            repository.updateAuthenticatedUser(authenticatedUser)
+            notifyState(BaseUiState.IdleState)
+            onSuccess()
+        }
     }
 }

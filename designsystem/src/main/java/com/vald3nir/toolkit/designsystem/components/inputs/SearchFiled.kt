@@ -26,6 +26,7 @@ import com.vald3nir.toolkit.designsystem.extensions.ToolkitPreviewContainer
 
 @Composable
 fun ToolkitSearchFiled(
+    modifier: Modifier = Modifier,
     searchQuery: String = "",
     placeholder: String = "Pesquisar",
     label: String = "",
@@ -36,9 +37,7 @@ fun ToolkitSearchFiled(
     OutlinedTextField(
         value = searchQuery,
         onValueChange = onValueChange,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(ToolkitSpacingMd),
+        modifier = modifier,
         label = { Text(label) },
         placeholder = { Text(placeholder) },
         singleLine = true,
@@ -59,6 +58,9 @@ private fun Preview() {
     ToolkitPreviewContainer(modifier = Modifier.size(300.dp, 200.dp)) {
         var query by remember { mutableStateOf("Banana") }
         ToolkitSearchFiled(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(ToolkitSpacingMd),
             label = "Fruta",
             placeholder = "Digite o nome da fruta",
             searchQuery = query,

@@ -23,7 +23,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
@@ -72,20 +71,16 @@ fun AuthScreen(
     val hasInternetConnection by viewModel.hasInternetConnection.collectAsStateWithLifecycle()
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
 
-    if (uiState is BaseUiState.FinishState) {
-        LaunchedEffect(Unit) {
-            viewModel.notifyState(BaseUiState.IdleState)
-            onSuccess()
-        }
-        return
-    }
-
     ScreenContent(
-        showLoading = (uiState as? BaseUiState.LoadingState)?.show == true,
+        showLoading = uiState is BaseUiState.LoadingState,
         hasInternetConnection = hasInternetConnection,
         snackBarHostState = snackBarHostState,
         onClickLogin = {
-            viewModel.signInWithGoogle(context, webGoogleClientID)
+            viewModel.signInWithGoogle(
+                context = context,
+                webGoogleClientID = webGoogleClientID,
+                onSuccess = onSuccess
+            )
         },
         onClickTerms = {
             context.openLinkURL(url = appTermsUseLink)
