@@ -1,11 +1,17 @@
 package com.vald3nir.toolkit.core.baseclasses
 
+import android.Manifest
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -68,6 +74,15 @@ abstract class BaseActivity : ComponentActivity() {
                     )
                 }
             }
+        }
+    }
+
+    /** Necessária no Android 13+ para exibir os avisos de vencimento e de manutenção. */
+    @Composable
+    protected fun RequestNotificationPermission() {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            val solicitar = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
+            LaunchedEffect(Unit) { solicitar.launch(Manifest.permission.POST_NOTIFICATIONS) }
         }
     }
 }
