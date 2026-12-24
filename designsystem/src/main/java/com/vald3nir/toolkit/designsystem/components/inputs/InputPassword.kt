@@ -31,6 +31,7 @@ import com.vald3nir.toolkit.designsystem.extensions.ToolkitPreviewContainer
 
 @Composable
 fun ToolkitInputPassword(
+    modifier: Modifier = Modifier,
     inputValue: String = "",
     errorValue: String? = null,
     placeholder: String = "",
@@ -44,9 +45,7 @@ fun ToolkitInputPassword(
     OutlinedTextField(
         value = inputValue,
         onValueChange = onValueChange,
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(ToolkitSpacingMd),
+        modifier = modifier,
         label = { Text(label) },
         placeholder = { Text(placeholder) },
         singleLine = true,
@@ -72,6 +71,9 @@ private fun Preview() {
     ToolkitPreviewContainer(modifier = Modifier.size(300.dp, 200.dp)) {
         var value by remember { mutableStateOf("Minha senha") }
         ToolkitInputPassword(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(ToolkitSpacingMd),
             inputValue = value,
             label = "Confirme a senha",
             placeholder = "Digite sua senha",

@@ -39,6 +39,7 @@ import com.vald3nir.toolkit.designsystem.extensions.ToolkitPreviewContainer
 
 @Composable
 fun ToolkitAutoCompleteInput(
+    modifier: Modifier = Modifier,
     suggestionList: List<String> = emptyList(),
     inputValue: String = "",
     placeholder: String = "",
@@ -63,11 +64,7 @@ fun ToolkitAutoCompleteInput(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(ToolkitSpacingMd)
-    ) {
+    Column(modifier = modifier) {
         OutlinedTextField(
             value = inputValue,
             onValueChange = {
@@ -132,6 +129,9 @@ private fun Preview() {
     ToolkitPreviewContainer(modifier = Modifier.size(300.dp, 200.dp)) {
         var value by remember { mutableStateOf("Ba") }
         ToolkitAutoCompleteInput(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(ToolkitSpacingMd),
             label = "Fruta",
             placeholder = "Digite o nome da fruta",
             inputValue = value,

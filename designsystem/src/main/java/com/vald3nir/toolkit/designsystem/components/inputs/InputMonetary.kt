@@ -1,6 +1,8 @@
 package com.vald3nir.toolkit.designsystem.components.inputs
 
 import android.icu.text.NumberFormat
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -15,12 +17,14 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.vald3nir.toolkit.designsystem.annotations.ThemePreviews
+import com.vald3nir.toolkit.designsystem.components.ToolkitSpacingMd
 import com.vald3nir.toolkit.designsystem.components.icons.ToolkitIconCatalog
 import com.vald3nir.toolkit.designsystem.extensions.ToolkitPreviewContainer
 import java.util.Locale
 
 @Composable
 fun ToolkitInputMonetary(
+    modifier: Modifier = Modifier,
     inputValue: Double = 0.0,
     errorValue: String? = null,
     placeholder: String = "",
@@ -40,6 +44,7 @@ fun ToolkitInputMonetary(
         mutableStateOf(formatter.format(inputValue))
     }
     ToolkitInputText(
+        modifier = modifier,
         inputValue = text,
         label = label,
         placeholder = placeholder,
@@ -64,6 +69,9 @@ private fun Preview() {
     ToolkitPreviewContainer(modifier = Modifier.size(300.dp, 200.dp)) {
         var value by remember { mutableDoubleStateOf(100.0) }
         ToolkitInputMonetary(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(ToolkitSpacingMd),
             inputValue = value,
             label = "Valor",
             placeholder = "Ex: 100,00",
