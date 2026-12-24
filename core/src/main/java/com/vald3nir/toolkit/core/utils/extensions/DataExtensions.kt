@@ -74,4 +74,6 @@ fun String.cap(): String = replaceFirstChar {
     if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString()
 }
 
+fun String.lettersUppercase(): String = filter { it.isLetterOrDigit() }.uppercase()
+
 fun String.monetaryToDouble(): Double = this.replace("R$", "").replace(".", "").replace(",", ".").trim().toDouble()

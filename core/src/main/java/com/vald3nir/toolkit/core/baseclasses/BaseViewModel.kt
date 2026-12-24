@@ -91,6 +91,10 @@ abstract class BaseViewModel(private val parameters: BaseViewModelParameters) : 
         }
     }
 
+    @Deprecated(
+        message = "Use safeLaunch or runTaskUiState instead",
+        replaceWith = ReplaceWith("safeLaunch(action, onSuccessEvent, onFailureEvent)")
+    )
     fun <T> ViewModel.runTaskUiState(
         action: suspend () -> T,
         onSuccessEvent: (T) -> Unit = {}
