@@ -4,7 +4,7 @@ import com.vald3nir.toolkit.auth.domain.AuthenticatedUserDTO
 import kotlinx.coroutines.flow.Flow
 import java.util.UUID
 
-interface AuthenticatedUserRepository {
+interface AuthenticatedUserRepository { // todo vald3nir trocar por use case
     suspend fun updateAuthenticatedUser(authenticatedUser: AuthenticatedUserDTO?)
     suspend fun onAuthenticateWithGoogle(googleIdToken: String, uuid: UUID) = Unit
     fun loadAuthenticatedUser(): Flow<AuthenticatedUserDTO>

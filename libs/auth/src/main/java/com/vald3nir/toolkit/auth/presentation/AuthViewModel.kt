@@ -13,7 +13,7 @@ import javax.inject.Inject
 
 @HiltViewModel
 class AuthViewModel @Inject constructor(
-    private val repository: AuthenticatedUserRepository,
+    private val repository: AuthenticatedUserRepository, // todo vald3nir trocar por use case
     parameters: BaseViewModelParameters
 ) : BaseViewModel(parameters) {
 
