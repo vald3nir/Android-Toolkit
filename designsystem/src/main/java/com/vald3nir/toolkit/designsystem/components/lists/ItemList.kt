@@ -47,7 +47,7 @@ fun ToolkitItemList(
     modifier: Modifier = Modifier,
     item: ToolkitItemListUiModel,
     onClick: (id: String) -> Unit = {},
-    imageVector: ImageVector?,
+    imageVector: ImageVector? = null,
     showDivider: Boolean = true,
 ) {
     Row(
